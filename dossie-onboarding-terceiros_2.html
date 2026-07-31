@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossiê de onboarding — terceiros</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bordo: #5C1A2C;
+    --bordo-dark: #3E0F1E;
+    --creme: #F6EEE0;
+    --creme-soft: #EEE2CC;
+    --menta: #8FC9AE;
+    --menta-deep: #35704F;
+    --ink: #3A1420;
+    --ink-soft: #7A4A56;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bordo);font-family:'Manrope',sans-serif;color:var(--creme);}
+
+  .page{position:relative;max-width:960px;margin:0 auto;padding:72px 32px 96px;overflow:hidden;}
+
+  /* decorative white contour shapes */
+  .contour{position:absolute;fill:none;stroke:rgba(255,255,255,0.16);stroke-width:1.4;pointer-events:none;}
+  .contour.c1{top:-60px;left:-120px;width:420px;height:420px;}
+  .contour.c2{bottom:40px;right:-140px;width:460px;height:460px;}
+  .contour.c3{top:640px;left:-90px;width:260px;height:260px;}
+
+  .eyebrow{font-size:13px;letter-spacing:0.16em;text-transform:uppercase;color:var(--menta);font-weight:700;margin:0 0 14px;position:relative;z-index:1;}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:44px;line-height:1.12;margin:0 0 18px;color:var(--creme);position:relative;z-index:1;}
+  .lede{font-size:17px;line-height:1.6;color:#E8D9C8;max-width:560px;margin:0 0 48px;position:relative;z-index:1;}
+
+  .legend{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:64px;position:relative;z-index:1;}
+  .legend-card{background:var(--creme);border-radius:16px;padding:24px 24px 26px;}
+  .legend-card .tag{display:inline-block;font-family:'Fraunces',serif;font-weight:600;font-size:15px;padding:5px 14px;border-radius:20px;margin-bottom:12px;}
+  .legend-card.lider .tag{background:var(--bordo);color:var(--creme);}
+  .legend-card.efic .tag{background:var(--menta-deep);color:var(--creme);}
+  .legend-card p{margin:0;font-size:14.5px;line-height:1.55;color:var(--ink);}
+
+  .spine{position:relative;z-index:1;display:flex;flex-direction:column;gap:20px;}
+  .step-inner{position:relative;width:100%;background:var(--creme);border-radius:16px;padding:24px 28px 28px;}
+
+  .stamp{display:inline-block;font-family:'Fraunces',serif;font-weight:700;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;padding:6px 14px;border:1.6px solid currentColor;border-radius:20px;margin-bottom:14px;}
+  .step.owner-lider .stamp{color:var(--bordo);}
+  .step.owner-efic .stamp{color:var(--menta-deep);}
+  .step.owner-both .stamp{color:var(--menta-deep);}
+
+  .step h3{font-family:'Fraunces',serif;font-weight:700;font-size:24px;margin:0 0 12px;color:var(--ink);}
+  .step p.desc{font-size:14.5px;line-height:1.6;color:var(--ink);margin:0 0 14px;}
+
+  .sla{display:inline-flex;align-items:center;gap:6px;background:var(--creme-soft);color:var(--ink-soft);font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:20px;margin-bottom:14px;}
+
+  .fields{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;}
+  .fields li{font-size:13px;color:var(--ink);position:relative;padding-left:14px;}
+  .fields li:before{content:'';position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--menta-deep);}
+
+  .link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--bordo);text-decoration:none;border-bottom:1.5px solid var(--bordo);padding-bottom:1px;}
+  .link.efic{color:var(--menta-deep);border-color:var(--menta-deep);}
+  .link-row{display:flex;flex-wrap:wrap;gap:8px 20px;}
+
+  .tip{font-size:13.5px;line-height:1.6;color:var(--ink-soft);font-style:italic;margin-top:12px;}
+
+  @media (max-width:640px){
+    .page{padding:48px 20px 72px;}
+    h1{font-size:32px;}
+    .legend{grid-template-columns:1fr;}
+    .fields{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <svg class="contour c1" viewBox="0 0 400 400"><path d="M40,180 C40,80 140,20 220,40 C310,64 380,140 360,230 C340,320 240,380 150,350 C60,320 40,280 40,180 Z"/></svg>
+  <svg class="contour c2" viewBox="0 0 400 400"><path d="M60,60 C160,10 320,40 360,150 C400,260 320,360 200,370 C90,380 20,300 20,200 C20,140 20,100 60,60 Z"/></svg>
+
+  <p class="eyebrow">Onboarding de Terceiros - Papéis e Responsabilidades</p>
+  <h1>Dossiê de Onboarding</h1>
+  <p class="lede">Um guia rápido para saber quem cuida de cada etapa — do pedido do notebook ao primeiro acesso às ferramentas.</p>
+
+  <div class="legend">
+    <div class="legend-card lider">
+      <span class="tag">Liderança direta</span>
+      <p>Cuida da entrada do terceiro: solicita notebook, e-mail e Slack, e compartilha os dados do time novo.</p>
+    </div>
+    <div class="legend-card efic">
+      <span class="tag">Time de eficiência</span>
+      <p>Cuida da chegada do terceiro: libera acessos às ferramentas e inclui o time nas rotinas do Decola.</p>
+    </div>
+  </div>
+
+  <div class="spine">
+
+    <div class="step owner-lider">
+      <div class="step-inner">
+        <span class="stamp">Liderança direta</span>
+        <h3>Solicitar o notebook</h3>
+        <span class="sla">SLA de 72h</span>
+        <p class="desc">Abra um chamado para @Alli (iTech) pedindo a máquina do terceiro. Vale abrir o quanto antes — o prazo começa a contar daqui.</p>
+        <ul class="fields">
+          <li>Nome completo</li>
+          <li>E-mail corp</li>
+          <li>CPF</li>
+          <li>FL responsável</li>
+          <li>E-mail do FL</li>
+          <li>Centro de custo</li>
+          <li>Endereço completo (se houver envio)</li>
+        </ul>
+        <div class="link-row">
+          <a class="link" href="https://sites.google.com/ifood.com.br/portal-itech/central-de-suporte/solicita%C3%A7%C3%B5es-de-equipamentos/solicita%C3%A7%C3%B5es-para-funcion%C3%A1rios-terceiros/solicita%C3%A7%C3%B5es-de-notebook">Ver portal iTech →</a>
+          <a class="link" href="https://docs.google.com/spreadsheets/d/1KZV2n0o2os0LFBYLDcGXRTTyD_F7ybixe4UXN6f9EYw/edit?gid=70664492#gid=70664492">Modelo para preenchimento em massa →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="step owner-lider">
+      <div class="step-inner">
+        <span class="stamp">Liderança direta</span>
+        <h3>Solicitar e-mail e Slack</h3>
+        <p class="desc">Peça o e-mail corporativo e o acesso ao Slack do terceiro pelo portal do Service Desk.</p>
+        <a class="link" href="https://ifood.atlassian.net/servicedesk/customer/portal/8/group/36/create/117">Abrir solicitação →</a>
+      </div>
+    </div>
+
+    <div class="step owner-efic">
+      <div class="step-inner">
+        <span class="stamp">Time de eficiência</span>
+        <h3>Liberar acessos às ferramentas</h3>
+        <p class="desc">Com notebook e e-mail prontos, abra o chamado no #headcountsupport. O time de eficiência libera os acessos e inclui o time nas agendas do Decola.</p>
+        <div class="link-row">
+          <a class="link efic" href="https://ifood-global.enterprise.slack.com/archives/C03MKE7JDNY">Ir para #headcountsupport →</a>
+          <a class="link efic" href="https://docs.google.com/spreadsheets/d/1H0aSU6vCFwAeLQLdwXm0p1epF5QFENPtu4PuxT4BI8Q/edit?gid=0#gid=0">Modelo para solicitação em massa →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="step owner-both">
+      <div class="step-inner">
+        <span class="stamp">Liderança → eficiência</span>
+        <h3>Compartilhar quem está chegando</h3>
+        <p class="desc">Envie para o time de eficiência os nomes, cargos e e-mails do time novo.</p>
+        <p class="tip">Isso otimiza o fluxo de chegada, permitindo direcionar e dar boas-vindas personalizadas a cada pessoa de forma fluida.</p>
+      </div>
+    </div>
+
+    <div class="step owner-efic">
+      <div class="step-inner">
+        <span class="stamp">Time de eficiência</span>
+        <h3>Decola</h3>
+        <p class="desc">Momento de aprendizado e treinamento para o time novo, com duração média de 7 a 8 dias. O cronograma pode ser acompanhado através do link abaixo.</p>
+        <p class="tip">Precisa ser solicitado pelo #headcountsupport com pelo menos 7 dias de antecedência, para dar tempo de organizar agenda e conteúdos.</p>
+        <div class="link-row">
+          <a class="link efic" href="https://heloisaramos-sketch.github.io/Decola-Terceiros-04-08/">Ver cronograma do Decola →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
